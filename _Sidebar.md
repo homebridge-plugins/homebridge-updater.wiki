@@ -1,6 +1,7 @@
 **Setup**
 * [[Installation]]
 * [[Configuration]]
+* [[How It Works]]
 * [[Beta Version]]
 * [[Node Version]]
 
