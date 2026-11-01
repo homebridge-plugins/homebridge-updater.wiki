@@ -10,9 +10,9 @@ This page explains when the plugin checks for updates and what the sensors repor
 ## What a check does
 
 - The plugin asks the Homebridge UI for the list of installed plugins and compares installed versions against the latest available versions.
-- Depending on your settings it can also check for Homebridge itself, Homebridge UI, Node.js and Docker image updates.
-- If any enabled source has an update available, the main sensor trips (motion / contact / occupancy / leak — whichever type you chose).
-- If automatic updates are enabled and an update or restart fails, the separate failure sensor trips.
+- Depending on your settings it can also check for Homebridge itself, Homebridge UI, Node.js, npm and Docker image updates.
+- If any enabled source has an update available, the main sensor trips (whichever **Sensor Type** you chose: motion, contact, occupancy, humidity, light, air quality, leak, smoke, carbon dioxide or carbon monoxide).
+- The separate failure sensor trips when an update check fails, or when an automatic update or restart fails.
 
 ## Logging
 
