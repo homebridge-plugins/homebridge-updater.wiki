@@ -14,6 +14,27 @@ This page explains when the plugin checks for updates and what the sensors repor
 - If any enabled source has an update available, the main sensor trips (whichever **Sensor Type** you chose: motion, contact, occupancy, humidity, light, air quality, leak, smoke, carbon dioxide or carbon monoxide).
 - The separate failure sensor trips when an update check fails, or when an automatic update or restart fails.
 
+## Automatic update windows
+
+If you use automatic updates, you can limit them to certain days and times. For example, only between 03:00 and 05:00 on Sundays. This needs plugin version v3.2.0 or later.
+
+1. Open the plugin's **Settings** page and find the **Update windows** editor.
+2. Turn on the restriction.
+3. Click **Add window**, choose the days, and enter the start and end times.
+4. Click **Save**.
+
+Good to know:
+
+- **Checks still run every hour.** Outside a window, an available update still trips the sensor, but it is not installed.
+- **Opening a window does not start a check.** Choose a window that includes 5 minutes past an hour, such as 03:00 to 05:00.
+- Times use the timezone of your Homebridge server, or of the container if you use Docker.
+- A window can pass midnight. A Friday window from 23:00 to 02:00 ends on Saturday morning.
+- An update that has already started can finish after the window closes.
+- If you turn on the restriction but add no windows, nothing is installed automatically and the failure sensor trips.
+- A window does not turn on automatic updates by itself. You still choose what to update in the plugin settings.
+
+See [[Configuration]] for the setting names.
+
 ## Logging
 
 - The **first check of each day** logs its findings at the normal (info) level, so you get one daily summary in your log.

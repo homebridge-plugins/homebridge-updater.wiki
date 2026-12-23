@@ -40,6 +40,7 @@ Homebridge plugin that surfaces available Homebridge and plugin updates as HomeK
 - Your choice of sensor type for the indicator
 - A separate sensor that reports when an update check fails, or when an automatic update or restart fails
 - Scheduled, automatic re-checks
+- Optional time windows for automatic updates - see [How It Works](https://github.com/homebridge-plugins/homebridge-updater/wiki/How-It-Works#automatic-update-windows)
 
 ### Help/About
 
