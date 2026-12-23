@@ -8,15 +8,17 @@ Here are some of the common problems you may experience with the plugin and how 
 
 ## Updates Not Being Detected
 
-- Make sure the relevant check is enabled (for example `checkHomebridgeUpdates`, `checkPluginUpdates`).
+- Make sure the relevant check is on. If you edit the JSON yourself, add the setting and set it to `true` (for example `"checkPluginUpdates": true`). A missing setting counts as off.
+- A plugin with update notifications hidden in the Homebridge UI is skipped, unless you turn off **Respect disabled plugin update notifications**.
 - Only stable releases are counted as available updates. The exceptions are a plugin you chose beta updates for in the Homebridge UI, and the Homebridge UI itself when its update policy is set to beta.
 - Docker image updates are only checked when the plugin is running inside the official Homebridge Docker image.
 
 ## Automatic Updates Not Working
 
-- Automatic installs need homebridge-config-ui-x and sufficient npm privileges. Without the UI, only direct npm updates work, and only when `allowDirectNpmUpdates` is on. Otherwise the log shows `Auto-update is enabled, but homebridge-config-ui-x is not configured and allowDirectNpmUpdates is disabled.`
-- If an update installs but the same update keeps being offered, the plugin stops retrying it so that Homebridge does not restart in a loop. The log shows `Skipping auto-update of ... it was already updated but is still reported as out of date`, and automatic updates of that version are paused for 24 hours. Install the update from the Homebridge UI instead.
-- Updates installed through the Homebridge UI restart Homebridge on their own. `autoRestartAfterUpdates` only matters for updates installed directly with npm: npm itself, or updates made with `allowDirectNpmUpdates` when the Homebridge UI is not available.
+- Finding and installing Homebridge, Homebridge UI and plugin updates needs the Homebridge UI. Without it, the plugin cannot see these updates, so `allowDirectNpmUpdates` does not help.
+- Turn on the matching check as well. For example, **Auto-update Node.js** also needs **Check for Node.js updates**, which is off by default.
+- If an update installs but the same update keeps being offered, the plugin stops retrying it so that Homebridge does not restart in a loop. The log shows `Skipping auto-update of ... it was already updated but is still reported as out of date`, and automatic updates of that version are paused for 24 hours. The same pause applies if the first try failed. Install the update from the Homebridge UI instead.
+- Updates installed through the Homebridge UI restart Homebridge on their own. `autoRestartAfterUpdates` only matters for updates to npm itself.
 
 ## Getting More Help
 
